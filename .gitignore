@@ -1,0 +1,19 @@
+# Python virtual environment & cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Compiled C objects and executables (build with `make` or `mingw32-make`)
+backend/*.o
+backend/*.exe
+backend/dp_sim
+
+# Generated simulation logs & JSON dumps (keep directory via .gitkeep)
+data/logs/*.csv
+data/logs/*.json
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

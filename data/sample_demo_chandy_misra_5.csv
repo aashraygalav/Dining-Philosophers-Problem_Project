@@ -1,0 +1,161 @@
+seq,elapsed_ms,wall_time,philosopher,event_type,fork_id,peer_id,state,detail
+1,0.228,11:34:46.759,P1,THREAD_START,-,-,THINKING,Thread started (Chandy-Misra dirty/clean protocol)
+2,0.398,11:34:46.759,P3,THREAD_START,-,-,THINKING,Thread started (Chandy-Misra dirty/clean protocol)
+3,0.354,11:34:46.759,P2,THREAD_START,-,-,THINKING,Thread started (Chandy-Misra dirty/clean protocol)
+4,1.199,11:34:46.760,P3,THINKING,-,-,THINKING,Thinking
+5,1.205,11:34:46.760,P2,THINKING,-,-,THINKING,Thinking
+6,1.214,11:34:46.760,P2,HUNGRY,-,-,HUNGRY,Became hungry
+7,1.217,11:34:46.760,P2,REQUEST_FORK,F2,P1,WAITING,Sent request token for fork
+8,1.223,11:34:46.760,P2,CLEAN_FORK,F2,P1,WAITING,Cleaned dirty fork upon transfer
+9,1.226,11:34:46.760,P2,TRANSFER_FORK,F2,P1,WAITING,Transferred fork ownership
+10,1.248,11:34:46.760,P2,EATING,-,-,EATING,Entered EATING with both forks
+11,0.463,11:34:46.759,P4,THREAD_START,-,-,THINKING,Thread started (Chandy-Misra dirty/clean protocol)
+12,1.269,11:34:46.760,P4,THINKING,-,-,THINKING,Thinking
+13,0.261,11:34:46.759,P0,THREAD_START,-,-,THINKING,Thread started (Chandy-Misra dirty/clean protocol)
+14,1.289,11:34:46.760,P0,THINKING,-,-,THINKING,Thinking
+15,1.296,11:34:46.760,P0,HUNGRY,-,-,HUNGRY,Became hungry
+16,1.184,11:34:46.760,P1,THINKING,-,-,THINKING,Thinking
+17,1.301,11:34:46.760,P0,EATING,-,-,EATING,Entered EATING with both forks
+18,13.400,11:34:46.772,P0,DIRTY_FORK,F0,-,THINKING,Finished meal; fork became dirty
+19,13.423,11:34:46.772,P0,DIRTY_FORK,F1,-,THINKING,Finished meal; fork became dirty
+20,13.431,11:34:46.772,P0,THINKING,-,-,THINKING,Thinking
+21,13.434,11:34:46.772,P3,HUNGRY,-,-,HUNGRY,Became hungry
+22,13.400,11:34:46.772,P2,DIRTY_FORK,F2,-,THINKING,Finished meal; fork became dirty
+23,13.463,11:34:46.772,P2,DIRTY_FORK,F3,-,THINKING,Finished meal; fork became dirty
+24,13.504,11:34:46.772,P2,THINKING,-,-,THINKING,Thinking
+25,13.458,11:34:46.772,P3,REQUEST_FORK,F3,P2,WAITING,Sent request token for fork
+26,13.541,11:34:46.772,P3,CLEAN_FORK,F3,P2,WAITING,Cleaned dirty fork upon transfer
+27,13.554,11:34:46.772,P3,TRANSFER_FORK,F3,P2,WAITING,Transferred fork ownership
+28,13.561,11:34:46.772,P3,EATING,-,-,EATING,Entered EATING with both forks
+29,13.413,11:34:46.772,P1,HUNGRY,-,-,HUNGRY,Became hungry
+30,13.585,11:34:46.772,P1,REQUEST_FORK,F1,P0,WAITING,Sent request token for fork
+31,13.425,11:34:46.772,P4,HUNGRY,-,-,HUNGRY,Became hungry
+32,13.611,11:34:46.772,P4,REQUEST_FORK,F4,P3,WAITING,Sent request token for fork
+33,13.618,11:34:46.772,P4,WAITING,F4,P3,WAITING,Waiting: owner currently eating
+34,13.594,11:34:46.772,P1,CLEAN_FORK,F1,P0,WAITING,Cleaned dirty fork upon transfer
+35,13.645,11:34:46.772,P1,TRANSFER_FORK,F1,P0,WAITING,Transferred fork ownership
+36,13.650,11:34:46.772,P1,REQUEST_FORK,F2,P2,WAITING,Sent request token for fork
+37,13.654,11:34:46.772,P1,CLEAN_FORK,F2,P2,WAITING,Cleaned dirty fork upon transfer
+38,13.658,11:34:46.772,P1,TRANSFER_FORK,F2,P2,WAITING,Transferred fork ownership
+39,13.662,11:34:46.772,P1,EATING,-,-,EATING,Entered EATING with both forks
+40,28.566,11:34:46.787,P1,DIRTY_FORK,F1,-,THINKING,Finished meal; fork became dirty
+41,28.597,11:34:46.787,P1,DIRTY_FORK,F2,-,THINKING,Finished meal; fork became dirty
+42,28.607,11:34:46.787,P4,REQUEST_FORK,F0,P0,WAITING,Sent request token for fork
+43,28.622,11:34:46.787,P4,CLEAN_FORK,F0,P0,WAITING,Cleaned dirty fork upon transfer
+44,28.628,11:34:46.787,P4,TRANSFER_FORK,F0,P0,WAITING,Transferred fork ownership
+45,28.631,11:34:46.787,P4,EATING,-,-,EATING,Entered EATING with both forks
+46,28.598,11:34:46.787,P3,DIRTY_FORK,F3,-,THINKING,Finished meal; fork became dirty
+47,28.654,11:34:46.787,P3,DIRTY_FORK,F4,-,THINKING,Finished meal; fork became dirty
+48,28.668,11:34:46.787,P3,TRANSFER_FORK,F4,P4,THINKING,Cleaned dirty fork and yielded to deferred requester
+49,28.681,11:34:46.787,P3,THINKING,-,-,THINKING,Thinking
+50,28.691,11:34:46.787,P3,HUNGRY,-,-,HUNGRY,Became hungry
+51,28.701,11:34:46.787,P3,REQUEST_FORK,F4,P4,WAITING,Sent request token for fork
+52,28.722,11:34:46.787,P3,WAITING,F4,P4,WAITING,Waiting: owner currently eating
+53,28.610,11:34:46.787,P1,THINKING,-,-,THINKING,Thinking
+54,28.563,11:34:46.787,P2,HUNGRY,-,-,HUNGRY,Became hungry
+55,28.754,11:34:46.787,P2,REQUEST_FORK,F2,P1,WAITING,Sent request token for fork
+56,28.757,11:34:46.787,P2,CLEAN_FORK,F2,P1,WAITING,Cleaned dirty fork upon transfer
+57,28.761,11:34:46.787,P2,TRANSFER_FORK,F2,P1,WAITING,Transferred fork ownership
+58,28.767,11:34:46.787,P2,REQUEST_FORK,F3,P3,WAITING,Sent request token for fork
+59,28.771,11:34:46.787,P2,CLEAN_FORK,F3,P3,WAITING,Cleaned dirty fork upon transfer
+60,28.774,11:34:46.787,P2,TRANSFER_FORK,F3,P3,WAITING,Transferred fork ownership
+61,28.779,11:34:46.787,P2,EATING,-,-,EATING,Entered EATING with both forks
+62,28.567,11:34:46.787,P0,HUNGRY,-,-,HUNGRY,Became hungry
+63,28.792,11:34:46.787,P0,REQUEST_FORK,F0,P4,WAITING,Sent request token for fork
+64,28.799,11:34:46.787,P0,WAITING,F0,P4,WAITING,Waiting: owner currently eating
+65,42.522,11:34:46.801,P1,HUNGRY,-,-,HUNGRY,Became hungry
+66,42.537,11:34:46.801,P1,REQUEST_FORK,F2,P2,WAITING,Sent request token for fork
+67,42.542,11:34:46.801,P1,WAITING,F2,P2,WAITING,Waiting: owner currently eating
+68,42.553,11:34:46.801,P2,DIRTY_FORK,F2,-,THINKING,Finished meal; fork became dirty
+69,42.560,11:34:46.801,P0,REQUEST_FORK,F1,P1,WAITING,Sent request token for fork
+70,42.586,11:34:46.801,P0,WAITING,F1,P1,WAITING,Waiting: owner currently eating
+71,42.541,11:34:46.801,P4,DIRTY_FORK,F4,-,THINKING,Finished meal; fork became dirty
+72,42.617,11:34:46.801,P4,DIRTY_FORK,F0,-,THINKING,Finished meal; fork became dirty
+73,42.622,11:34:46.801,P4,TRANSFER_FORK,F0,P0,THINKING,Cleaned dirty fork and yielded to deferred requester
+74,42.630,11:34:46.801,P4,TRANSFER_FORK,F4,P3,THINKING,Cleaned dirty fork and yielded to deferred requester
+75,42.639,11:34:46.801,P4,THINKING,-,-,THINKING,Thinking
+76,42.561,11:34:46.801,P3,REQUEST_FORK,F3,P2,WAITING,Sent request token for fork
+77,42.654,11:34:46.801,P3,CLEAN_FORK,F3,P2,WAITING,Cleaned dirty fork upon transfer
+78,42.658,11:34:46.801,P3,TRANSFER_FORK,F3,P2,WAITING,Transferred fork ownership
+79,42.664,11:34:46.801,P3,EATING,-,-,EATING,Entered EATING with both forks
+80,42.554,11:34:46.801,P1,EATING,-,-,EATING,Entered EATING with both forks
+81,42.566,11:34:46.801,P2,DIRTY_FORK,F3,-,THINKING,Finished meal; fork became dirty
+82,42.687,11:34:46.801,P2,TRANSFER_FORK,F2,P1,THINKING,Cleaned dirty fork and yielded to deferred requester
+83,42.691,11:34:46.801,P2,THINKING,-,-,THINKING,Thinking
+84,70.606,11:34:46.829,P0,EATING,-,-,EATING,Entered EATING with both forks
+85,70.618,11:34:46.829,P3,DIRTY_FORK,F3,-,THINKING,Finished meal; fork became dirty
+86,70.633,11:34:46.829,P2,HUNGRY,-,-,HUNGRY,Became hungry
+87,70.625,11:34:46.829,P4,HUNGRY,-,-,HUNGRY,Became hungry
+88,70.662,11:34:46.829,P4,REQUEST_FORK,F4,P3,WAITING,Sent request token for fork
+89,70.668,11:34:46.829,P4,CLEAN_FORK,F4,P3,WAITING,Cleaned dirty fork upon transfer
+90,70.671,11:34:46.829,P4,TRANSFER_FORK,F4,P3,WAITING,Transferred fork ownership
+91,70.674,11:34:46.829,P4,REQUEST_FORK,F0,P0,WAITING,Sent request token for fork
+92,70.680,11:34:46.829,P4,WAITING,F0,P0,WAITING,Waiting: owner currently eating
+93,70.650,11:34:46.829,P2,REQUEST_FORK,F2,P1,WAITING,Sent request token for fork
+94,70.701,11:34:46.829,P2,CLEAN_FORK,F2,P1,WAITING,Cleaned dirty fork upon transfer
+95,70.704,11:34:46.829,P2,TRANSFER_FORK,F2,P1,WAITING,Transferred fork ownership
+96,70.707,11:34:46.829,P2,REQUEST_FORK,F3,P3,WAITING,Sent request token for fork
+97,70.709,11:34:46.829,P2,CLEAN_FORK,F3,P3,WAITING,Cleaned dirty fork upon transfer
+98,70.715,11:34:46.829,P2,TRANSFER_FORK,F3,P3,WAITING,Transferred fork ownership
+99,70.724,11:34:46.829,P2,EATING,-,-,EATING,Entered EATING with both forks
+100,70.641,11:34:46.829,P3,DIRTY_FORK,F4,-,THINKING,Finished meal; fork became dirty
+101,70.738,11:34:46.829,P3,THINKING,-,-,THINKING,Thinking
+102,70.597,11:34:46.829,P1,DIRTY_FORK,F1,-,THINKING,Finished meal; fork became dirty
+103,70.746,11:34:46.829,P1,DIRTY_FORK,F2,-,THINKING,Finished meal; fork became dirty
+104,70.755,11:34:46.829,P1,TRANSFER_FORK,F1,P0,THINKING,Cleaned dirty fork and yielded to deferred requester
+105,70.759,11:34:46.829,P1,THINKING,-,-,THINKING,Thinking
+106,77.459,11:34:46.836,P3,HUNGRY,-,-,HUNGRY,Became hungry
+107,77.480,11:34:46.836,P3,REQUEST_FORK,F3,P2,WAITING,Sent request token for fork
+108,77.493,11:34:46.836,P3,WAITING,F3,P2,WAITING,Waiting: owner currently eating
+109,77.462,11:34:46.836,P1,HUNGRY,-,-,HUNGRY,Became hungry
+110,77.535,11:34:46.836,P1,REQUEST_FORK,F1,P0,WAITING,Sent request token for fork
+111,77.542,11:34:46.836,P1,WAITING,F1,P0,WAITING,Waiting: owner currently eating
+112,84.652,11:34:46.843,P2,DIRTY_FORK,F2,-,THINKING,Finished meal; fork became dirty
+113,84.669,11:34:46.843,P2,DIRTY_FORK,F3,-,THINKING,Finished meal; fork became dirty
+114,84.675,11:34:46.843,P2,TRANSFER_FORK,F3,P3,THINKING,Cleaned dirty fork and yielded to deferred requester
+115,84.686,11:34:46.843,P0,DIRTY_FORK,F0,-,THINKING,Finished meal; fork became dirty
+116,84.694,11:34:46.843,P1,REQUEST_FORK,F2,P2,WAITING,Sent request token for fork
+117,84.687,11:34:46.843,P2,THREAD_EXIT,-,-,DONE,Thread exiting cleanly
+118,84.675,11:34:46.843,P3,REQUEST_FORK,F4,P4,WAITING,Sent request token for fork
+119,84.727,11:34:46.843,P3,WAITING,F4,P4,WAITING,Waiting: fork is clean (owner retains priority)
+120,84.697,11:34:46.843,P0,DIRTY_FORK,F1,-,THINKING,Finished meal; fork became dirty
+121,84.747,11:34:46.843,P4,EATING,-,-,EATING,Entered EATING with both forks
+122,84.703,11:34:46.843,P1,CLEAN_FORK,F2,P2,WAITING,Cleaned dirty fork upon transfer
+123,84.762,11:34:46.843,P1,TRANSFER_FORK,F2,P2,WAITING,Transferred fork ownership
+124,84.751,11:34:46.843,P0,TRANSFER_FORK,F0,P4,THINKING,Cleaned dirty fork and yielded to deferred requester
+125,84.793,11:34:46.843,P0,TRANSFER_FORK,F1,P1,THINKING,Cleaned dirty fork and yielded to deferred requester
+126,84.802,11:34:46.843,P0,THINKING,-,-,THINKING,Thinking
+127,84.777,11:34:46.843,P1,EATING,-,-,EATING,Entered EATING with both forks
+128,91.220,11:34:46.850,P0,HUNGRY,-,-,HUNGRY,Became hungry
+129,91.232,11:34:46.850,P0,REQUEST_FORK,F0,P4,WAITING,Sent request token for fork
+130,91.239,11:34:46.850,P0,WAITING,F0,P4,WAITING,Waiting: owner currently eating
+131,105.243,11:34:46.864,P1,DIRTY_FORK,F1,-,THINKING,Finished meal; fork became dirty
+132,105.290,11:34:46.864,P1,DIRTY_FORK,F2,-,THINKING,Finished meal; fork became dirty
+133,105.300,11:34:46.864,P1,THREAD_EXIT,-,-,DONE,Thread exiting cleanly
+134,105.316,11:34:46.864,P4,DIRTY_FORK,F4,-,THINKING,Finished meal; fork became dirty
+135,105.333,11:34:46.864,P4,DIRTY_FORK,F0,-,THINKING,Finished meal; fork became dirty
+136,105.345,11:34:46.864,P4,TRANSFER_FORK,F0,P0,THINKING,Cleaned dirty fork and yielded to deferred requester
+137,105.353,11:34:46.864,P4,TRANSFER_FORK,F4,P3,THINKING,Cleaned dirty fork and yielded to deferred requester
+138,105.365,11:34:46.864,P4,THINKING,-,-,THINKING,Thinking
+139,105.322,11:34:46.864,P3,EATING,-,-,EATING,Entered EATING with both forks
+140,105.326,11:34:46.864,P0,REQUEST_FORK,F1,P1,WAITING,Sent request token for fork
+141,105.421,11:34:46.864,P0,CLEAN_FORK,F1,P1,WAITING,Cleaned dirty fork upon transfer
+142,105.437,11:34:46.864,P0,TRANSFER_FORK,F1,P1,WAITING,Transferred fork ownership
+143,105.448,11:34:46.864,P0,EATING,-,-,EATING,Entered EATING with both forks
+144,126.341,11:34:46.885,P4,HUNGRY,-,-,HUNGRY,Became hungry
+145,126.379,11:34:46.885,P4,REQUEST_FORK,F4,P3,WAITING,Sent request token for fork
+146,126.390,11:34:46.885,P4,WAITING,F4,P3,WAITING,Waiting: owner currently eating
+147,133.561,11:34:46.892,P3,DIRTY_FORK,F3,-,THINKING,Finished meal; fork became dirty
+148,133.609,11:34:46.892,P4,REQUEST_FORK,F0,P0,WAITING,Sent request token for fork
+149,133.618,11:34:46.892,P4,CLEAN_FORK,F0,P0,WAITING,Cleaned dirty fork upon transfer
+150,133.624,11:34:46.892,P4,TRANSFER_FORK,F0,P0,WAITING,Transferred fork ownership
+151,133.633,11:34:46.892,P4,EATING,-,-,EATING,Entered EATING with both forks
+152,133.623,11:34:46.892,P3,DIRTY_FORK,F4,-,THINKING,Finished meal; fork became dirty
+153,133.654,11:34:46.892,P3,TRANSFER_FORK,F4,P4,THINKING,Cleaned dirty fork and yielded to deferred requester
+154,133.672,11:34:46.892,P3,THREAD_EXIT,-,-,DONE,Thread exiting cleanly
+155,133.578,11:34:46.892,P0,DIRTY_FORK,F0,-,THINKING,Finished meal; fork became dirty
+156,133.694,11:34:46.892,P0,DIRTY_FORK,F1,-,THINKING,Finished meal; fork became dirty
+157,133.699,11:34:46.892,P0,THREAD_EXIT,-,-,DONE,Thread exiting cleanly
+158,155.381,11:34:46.914,P4,DIRTY_FORK,F4,-,THINKING,Finished meal; fork became dirty
+159,155.405,11:34:46.914,P4,DIRTY_FORK,F0,-,THINKING,Finished meal; fork became dirty
+160,155.414,11:34:46.914,P4,THREAD_EXIT,-,-,DONE,Thread exiting cleanly

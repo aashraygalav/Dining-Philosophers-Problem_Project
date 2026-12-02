@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Dining Philosophers OS Lab | OS-B8-PRJ-04</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="/simulator.js" defer></script>
+  <script src="/charts.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Laboratory sections">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">OS</div>
+        <div class="brand-text">
+          <span class="brand-code">OS-B8-PRJ-04</span>
+          <span class="brand-name">Sync &amp; Fairness Lab</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul class="nav-list" role="list">
+          <li>
+            <button type="button" class="nav-btn is-active" data-view="overview" aria-current="page">
+              <span class="nav-index" aria-hidden="true">01</span>
+              <span>Overview</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="simulator">
+              <span class="nav-index" aria-hidden="true">02</span>
+              <span>Live Simulation</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="comparison">
+              <span class="nav-index" aria-hidden="true">03</span>
+              <span>Algorithm Comparison</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="analytics">
+              <span class="nav-index" aria-hidden="true">04</span>
+              <span>Performance Analytics</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="logs">
+              <span class="nav-index" aria-hidden="true">05</span>
+              <span>Event Logs</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="concepts">
+              <span class="nav-index" aria-hidden="true">06</span>
+              <span>OS Concepts &amp; Proof</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="student-card">
+          <p class="student-label">Academic PBL Profile</p>
+          <p class="student-name">Aashray Galav</p>
+          <p class="student-meta">BT-CSE-SPZ-CSF-III-B8 · Sem III</p>
+          <p class="student-meta">Operating Systems · UPES</p>
+        </div>
+        <div class="engine-badge" id="engine-health-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="engine-health-text">Checking C engine…</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer (<dialog>) -->
+    <dialog id="mobile-nav-dialog" class="mobile-drawer" aria-label="Mobile navigation">
+      <div class="mobile-drawer-sheet">
+        <div class="mobile-drawer-head">
+          <span class="brand-code">OS-B8-PRJ-04</span>
+          <button type="button" id="mobile-nav-close" class="btn btn-ghost btn-sm" aria-label="Close navigation menu" autofocus>Close</button>
+        </div>
+        <nav aria-label="Mobile primary">
+          <ul class="nav-list" role="list" id="mobile-nav-list">
+            <li><button type="button" class="nav-btn is-active" data-view="overview" aria-current="page">Overview</button></li>
+            <li><button type="button" class="nav-btn" data-view="simulator">Live Simulation</button></li>
+            <li><button type="button" class="nav-btn" data-view="comparison">Algorithm Comparison</button></li>
+            <li><button type="button" class="nav-btn" data-view="analytics">Performance Analytics</button></li>
+            <li><button type="button" class="nav-btn" data-view="logs">Event Logs</button></li>
+            <li><button type="button" class="nav-btn" data-view="concepts">OS Concepts &amp; Proof</button></li>
+          </ul>
+        </nav>
+      </div>
+    </dialog>
+
+    <div class="workspace-col">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-nav-open" class="btn btn-ghost btn-sm mobile-menu-btn" aria-label="Open navigation menu" aria-controls="mobile-nav-dialog" aria-expanded="false">
+            ☰ Menu
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title" tabindex="-1">Overview Dashboard</h1>
+            <p class="page-subtitle" id="page-subtitle">POSIX Pthreads Synchronization &amp; Starvation Verification Workbench</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="pill-group" role="status" aria-live="polite" id="header-status-pill">
+            <span class="status-dot" id="header-status-dot" aria-hidden="true"></span>
+            <span id="header-status-text">IDLE</span>
+          </div>
+          <div class="meta-chip" id="header-algo-chip">Strategy: —</div>
+          <div class="meta-chip" id="header-n-chip">Threads: —</div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+        <section id="view-overview" class="view-panel is-active" aria-labelledby="overview-heading">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <p class="eyebrow">B.Tech Operating Systems PBL · Project ID: OS-B8-PRJ-04</p>
+              <h2 id="overview-heading">Custom Solution and Starvation Verification of the Dining Philosophers using Resource Hierarchies vs. Chandy-Misra</h2>
+              <p class="hero-desc">
+                An actual multithreaded C11 / POSIX simulation engine instrumented with monotonic wait-time clocks,
+                CSV event tracing, and Jain fairness analytics. All counters below reflect real C thread executions.
+              </p>
+              <blockquote class="research-question">
+                <strong>Central Research Question:</strong>
+                &ldquo;Both algorithms prevent deadlock, but how differently do they distribute resources and provide fairness under heavy thread contention?&rdquo;
+              </blockquote>
+              <div class="hero-actions">
+                <button type="button" id="btn-launch-sim" class="btn btn-primary">
+                  Launch Simulation
+                </button>
+                <button type="button" id="btn-quick-compare" class="btn btn-secondary">
+                  Run Head-to-Head Benchmark
+                </button>
+              </div>
+            </div>
+            <div class="hero-meta-grid">
+              <div class="meta-box">
+                <span class="meta-box-label">Student</span>
+                <span class="meta-box-val">Aashray Galav</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-box-label">Class &amp; Semester</span>
+                <span class="meta-box-val">BT-CSE-SPZ-CSF-III-B8 · Sem III</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-box-label">Execution Engine</span>
+                <span class="meta-box-val">C11 + POSIX Pthreads / Semaphores</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-box-label">Runtime Environment</span>
+                <span class="meta-box-val" id="overview-env-val">Detecting…</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="overview-empty-notice" class="info-banner">
+            <span class="badge badge-violet" aria-hidden="true">IDLE</span>
+            <span>No live or completed simulation data in this session yet. Click <strong>Launch Simulation</strong> to execute actual C philosopher threads and populate live telemetry.</span>
+          </div>
+
+          <!-- Real Backend Telemetry KPI Grid -->
+          <section aria-labelledby="kpi-heading">
+            <div class="section-header">
+              <h3 id="kpi-heading">Live &amp; Latest Simulation Telemetry</h3>
+              <span class="section-hint" id="overview-run-tag">Awaiting execution</span>
+            </div>
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <span class="kpi-label">Simulation Status</span>
+                <strong class="kpi-value" id="kpi-status">IDLE</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Selected Algorithm</span>
+                <strong class="kpi-value" id="kpi-algo">—</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Philosophers / Forks</span>
+                <strong class="kpi-value tabular" id="kpi-n">—</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Total Meals Completed</span>
+                <strong class="kpi-value tabular" id="kpi-meals">—</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Active Threads</span>
+                <strong class="kpi-value tabular" id="kpi-active-threads">—</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Currently Eating</span>
+                <strong class="kpi-value tabular accent-green" id="kpi-eating">—</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Currently Waiting</span>
+                <strong class="kpi-value tabular accent-amber" id="kpi-waiting">—</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Average Waiting Time</span>
+                <strong class="kpi-value tabular" id="kpi-avg-wait">—</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Jain's Fairness Index</span>
+                <strong class="kpi-value tabular accent-cyan" id="kpi-jain">—</strong>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Deadlock Status</span>
+                <strong class="kpi-value" id="kpi-deadlock">Awaiting Run</strong>
+              </article>
+            </div>
+          </section>
+
+          <!-- Strategy Cards -->
+          <section aria-labelledby="strategies-heading" class="strategy-grid">
+            <h3 id="strategies-heading" class="visually-hidden">Synchronization Strategies</h3>
+            <article class="card strategy-card">
+              <div class="card-head">
+                <span class="badge badge-cyan">Strategy A</span>
+                <h4>Dijkstra's Resource Hierarchy</h4>
+              </div>
+              <ul class="feature-list">
+                <li><strong>Global Ordering:</strong> Forks numbered <code>0..N-1</code>; every philosopher acquires <code>min(left, right)</code> before <code>max(left, right)</code>.</li>
+                <li><strong>POSIX Semaphores:</strong> Uses <code>sem_init</code>, <code>sem_wait</code>, and <code>sem_post</code> in C.</li>
+                <li><strong>Asymmetric Acquisition:</strong> Philosopher <code>P<sub>N-1</sub></code> reverses left/right lock order, breaking circular wait.</li>
+                <li><strong>Trade-off:</strong> High throughput &amp; low overhead, but <em>no bound on waiting</em> (starvation is not excluded).</li>
+              </ul>
+              <div class="card-foot">
+                <button type="button" class="btn btn-secondary btn-sm quick-start-algo" data-algo="hierarchy">Configure Strategy A</button>
+              </div>
+            </article>
+
+            <article class="card strategy-card">
+              <div class="card-head">
+                <span class="badge badge-violet">Strategy B</span>
+                <h4>Chandy-Misra Dirty/Clean Protocol</h4>
+              </div>
+              <ul class="feature-list">
+                <li><strong>Dirty/Clean Fork States:</strong> Forks start dirty with lower-ID holders; transferred forks are cleaned and held until eaten with.</li>
+                <li><strong>Request-Based Transfer:</strong> Hungry neighbors send request tokens; holders yield dirty forks immediately or after eating.</li>
+                <li><strong>Mutexes &amp; CondVars:</strong> Per-fork <code>pthread_mutex_t</code> (ordered <code>lo &lt; hi</code>) + <code>pthread_cond_t</code> notification.</li>
+                <li><strong>Trade-off:</strong> Acyclic priority DAG supports starvation freedom under protocol assumptions, with extra signalling overhead.</li>
+              </ul>
+              <div class="card-foot">
+                <button type="button" class="btn btn-secondary btn-sm quick-start-algo" data-algo="chandy_misra">Configure Strategy B</button>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <!-- ==================== PAGE 2: LIVE SIMULATION ==================== -->
+        <section id="view-simulator" class="view-panel" aria-labelledby="sim-heading">
+          <div class="sim-layout">
+            <!-- Left Control Form -->
+            <aside class="card sim-controls-card" aria-label="Simulation configuration and controls">
+              <h2 id="sim-heading">Simulation Configuration</h2>
+              <form id="sim-config-form" novalidate>
+                <div class="field">
+                  <label for="cfg-algo">Synchronization Algorithm</label>
+                  <select id="cfg-algo" name="algo">
+                    <option value="hierarchy">Strategy A: Dijkstra Resource Hierarchy (Semaphores)</option>
+                    <option value="chandy_misra">Strategy B: Chandy-Misra (Mutex + CondVar)</option>
+                  </select>
+                </div>
+
+                <fieldset class="field-group">
+                  <legend>Philosophers (N = <span id="n-display">5</span>)</legend>
+                  <div class="chip-row" role="group" aria-label="Preset philosopher counts">
+                    <button type="button" class="chip-btn is-selected" data-n="5">5</button>
+                    <button type="button" class="chip-btn" data-n="10">10</button>
+                    <button type="button" class="chip-btn" data-n="20">20</button>
+                    <button type="button" class="chip-btn" data-n="40">40</button>
+                    <button type="button" class="chip-btn" data-n="80">80</button>
+                  </div>
+                  <div class="field inline-field">
+                    <label for="cfg-n">Custom N (2–120)</label>
+                    <input type="number" id="cfg-n" name="num_philosophers" min="2" max="120" value="5" required>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field-group">
+                  <legend>Termination Mode</legend>
+                  <div class="radio-row">
+                    <label class="radio-opt" for="mode-duration">
+                      <input type="radio" id="mode-duration" name="mode" value="duration" checked>
+                      <span>Fixed Duration</span>
+                    </label>
+                    <label class="radio-opt" for="mode-meals">
+                      <input type="radio" id="mode-meals" name="mode" value="meals">
+                      <span>Target Meals</span>
+                    </label>
+                  </div>
+                  <div class="field" id="wrap-duration">
+                    <label for="cfg-duration-ms">Duration (ms)</label>
+                    <input type="number" id="cfg-duration-ms" name="duration_ms" min="100" max="120000" value="8000" required>
+                  </div>
+                  <div class="field" id="wrap-meals" hidden>
+                    <label for="cfg-target-meals">Target Meals per Philosopher</label>
+                    <input type="number" id="cfg-target-meals" name="target_meals" min="1" max="10000" value="8" required>
+                  </div>
+                </fieldset>
+
+                <div class="two-col-fields">
+                  <div class="field">
+                    <label for="cfg-think-ms">Think Time (ms)</label>
+                    <input type="number" id="cfg-think-ms" name="think_ms" min="0" max="3000" step="0.1" value="220" required aria-describedby="timing-hint">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-eat-ms">Eat Time (ms)</label>
+                    <input type="number" id="cfg-eat-ms" name="eat_ms" min="0" max="3000" step="0.1" value="240" required aria-describedby="timing-hint">
+                  </div>
+                </div>
+                <p id="timing-hint" class="field-hint">Use 120–300 ms to observe fork transfers clearly, or 0.2 ms for heavy-contention runs.</p>
+
+                <label class="checkbox-opt" for="cfg-random-think">
+                  <input type="checkbox" id="cfg-random-think" name="random_think" checked>
+                  <span>Randomize think duration in [0, Think]</span>
+                </label>
+
+                <div class="field">
+                  <label for="cfg-starve-ms">Starvation Warning Threshold (ms)</label>
+                  <input type="number" id="cfg-starve-ms" name="starvation_threshold_ms" min="1" max="60000" step="1" value="1500" required>
+                </div>
+
+                <div class="field">
+                  <label for="cfg-vis-speed">Visualization Speed: <span id="vis-speed-label">1.0x</span></label>
+                  <input type="range" id="cfg-vis-speed" min="0.25" max="4" step="0.25" value="1" aria-describedby="vis-speed-hint">
+                  <span id="vis-speed-hint" class="field-hint">Controls frontend animation/event pacing only; C thread timings remain untouched.</span>
+                </div>
+
+                <p id="sim-form-error" class="form-error" role="alert" hidden></p>
+
+                <div class="control-btn-grid">
+                  <button type="submit" id="btn-sim-start" class="btn btn-primary">Start</button>
+                  <button type="button" id="btn-sim-pause" class="btn btn-secondary" disabled>Pause</button>
+                  <button type="button" id="btn-sim-resume" class="btn btn-secondary" disabled>Resume</button>
+                  <button type="button" id="btn-sim-step" class="btn btn-secondary" disabled>Step +1</button>
+                  <button type="button" id="btn-sim-stop" class="btn btn-danger" disabled>Stop</button>
+                  <button type="button" id="btn-sim-reset" class="btn btn-ghost">Reset</button>
+                </div>
+              </form>
+
+              <!-- Live Strategy Explanation Box -->
+              <div class="protocol-explainer" id="sim-protocol-box">
+                <h3>Active Synchronization Rule</h3>
+                <p id="sim-protocol-desc">
+                  Each philosopher <code>P<sub>i</sub></code> requires <code>F<sub>i</sub></code> (left) and <code>F<sub>(i+1)%N</sub></code> (right).
+                  In <strong>Resource Hierarchy</strong>, <code>P<sub>i</sub></code> acquires <code>min(F<sub>i</sub>, F<sub>(i+1)%N</sub>)</code> first via <code>sem_wait</code>.
+                </p>
+              </div>
+            </aside>
+
+            <!-- Center Circular Table Stage -->
+            <div class="sim-stage-col">
+              <div class="card stage-card">
+                <div class="stage-toolbar">
+                  <div class="legend-row" aria-label="State legend">
+                    <span class="legend-item"><span class="swatch swatch-think" aria-hidden="true"></span>Thinking</span>
+                    <span class="legend-item"><span class="swatch swatch-hungry" aria-hidden="true"></span>Hungry</span>
+                    <span class="legend-item"><span class="swatch swatch-wait" aria-hidden="true"></span>Waiting</span>
+                    <span class="legend-item"><span class="swatch swatch-eat" aria-hidden="true"></span>Eating</span>
+                    <span class="legend-item cm-only-legend" id="legend-dirty"><span class="swatch swatch-dirty" aria-hidden="true"></span>Dirty Fork</span>
+                    <span class="legend-item cm-only-legend" id="legend-clean"><span class="swatch swatch-clean" aria-hidden="true"></span>Clean Fork</span>
+                  </div>
+                  <div class="zoom-controls" role="group" aria-label="Table zoom controls">
+                    <button type="button" id="btn-zoom-out" class="btn btn-ghost btn-sm" aria-label="Zoom out">−</button>
+                    <button type="button" id="btn-zoom-fit" class="btn btn-ghost btn-sm" aria-label="Fit table to view">Fit</button>
+                    <button type="button" id="btn-zoom-in" class="btn btn-ghost btn-sm" aria-label="Zoom in">+</button>
+                  </div>
+                </div>
+
+                <!-- Live Mini Metrics Bar -->
+                <div class="stage-telemetry-strip">
+                  <div><span class="t-lbl">Elapsed</span> <strong class="tabular" id="sim-elapsed">0.00 s</strong></div>
+                  <div><span class="t-lbl">Meals</span> <strong class="tabular" id="sim-meals">0</strong></div>
+                  <div><span class="t-lbl">Throughput</span> <strong class="tabular" id="sim-throughput">0.0 /s</strong></div>
+                  <div><span class="t-lbl">Mean Wait</span> <strong class="tabular" id="sim-mean-wait">0.00 ms</strong></div>
+                  <div><span class="t-lbl">Jain Index</span> <strong class="tabular accent-cyan" id="sim-jain">—</strong></div>
+                  <div><span class="t-lbl" id="sim-ops-label">Acquisitions</span> <strong class="tabular" id="sim-ops-val">0</strong></div>
+                </div>
+
+                <!-- Responsive Zoomable/Pannable SVG Table -->
+                <div class="table-viewport" id="table-viewport" tabindex="0" aria-label="Circular Dining Philosophers table viewport. Drag to pan, scroll or use buttons to zoom.">
+                  <svg id="dp-table-svg" viewBox="-420 -420 840 840" role="img" aria-labelledby="svg-table-title">
+                    <title id="svg-table-title">Circular Dining Philosophers synchronization table</title>
+                    <defs>
+                      <marker id="arrow-req" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"></path>
+                      </marker>
+                      <marker id="arrow-xfer" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2DD4BF"></path>
+                      </marker>
+                    </defs>
+                    <g id="svg-pan-zoom-layer">
+                      <circle cx="0" cy="0" r="240" class="table-ring"></circle>
+                      <circle cx="0" cy="0" r="145" class="table-inner-ring"></circle>
+                      <g id="svg-center-hud"></g>
+                      <g id="svg-edges-layer"></g>
+                      <g id="svg-forks-layer"></g>
+                      <g id="svg-phils-layer"></g>
+                      <g id="svg-fx-layer"></g>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Completion Summary Banner -->
+                <div id="sim-complete-banner" class="completion-banner" hidden>
+                  <div>
+                    <strong id="sim-complete-title">Simulation Completed</strong>
+                    <p id="sim-complete-desc"></p>
+                  </div>
+                  <div class="completion-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-goto-analytics">Inspect Analytics</button>
+                    <a class="btn btn-ghost btn-sm" href="/api/logs/csv" download>Download CSV</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom: Node Inspector + Real-Time Event Feed -->
+              <div class="stage-bottom-grid">
+                <section class="card inspector-card" aria-labelledby="inspector-heading">
+                  <h3 id="inspector-heading">Thread / Fork Inspector</h3>
+                  <div id="inspector-body" class="inspector-body">
+                    <p class="muted">Click any philosopher (<code>P<sub>i</sub></code>) or fork (<code>F<sub>i</sub></code>) on the table to inspect live thread state, wait timings, acquisition order, or dirty/clean ownership.</p>
+                  </div>
+                </section>
+
+                <section class="card live-feed-card" aria-labelledby="live-feed-heading">
+                  <div class="card-head">
+                    <h3 id="live-feed-heading">Live C Thread Event Feed</h3>
+                    <button type="button" id="btn-clear-live-feed" class="btn btn-ghost btn-sm">Clear</button>
+                  </div>
+                  <ul id="live-event-feed" class="event-feed-list" aria-live="off">
+                    <li class="event-empty">Waiting for simulation events from <code>dp_sim</code>…</li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 3: ALGORITHM COMPARISON ==================== -->
+        <section id="view-comparison" class="view-panel" aria-labelledby="cmp-heading">
+          <div class="card">
+            <h2 id="cmp-heading">Conceptual Comparison: Resource Hierarchy vs. Chandy-Misra</h2>
+            <div tabindex="0" role="region" aria-labelledby="cmp-concept-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="cmp-concept-caption">Theoretical and architectural properties of Strategy A and Strategy B</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Parameter</th>
+                    <th scope="col">Strategy A: Resource Hierarchy</th>
+                    <th scope="col">Strategy B: Chandy-Misra</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Deadlock Prevention</th>
+                    <td>Yes (acyclic global resource numbering)</td>
+                    <td>Yes (invariant acyclic precedence DAG)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Starvation Guarantee</th>
+                    <td>Not guaranteed (semaphore wake order unbounded)</td>
+                    <td>Protocol provides starvation freedom under its assumptions</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Synchronization Primitives</th>
+                    <td>POSIX semaphores (<code>sem_init</code>, <code>sem_wait</code>, <code>sem_post</code>)</td>
+                    <td>Per-fork mutexes (<code>lo &lt; hi</code> lock order) + condition variables</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Resource Management</th>
+                    <td>Global ascending acquisition order</td>
+                    <td>Dirty/Clean state + request-token ownership transfer</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Implementation Complexity</th>
+                    <td>Lower</td>
+                    <td>Higher</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Signalling Overhead</th>
+                    <td>Lower (higher raw throughput under moderate load)</td>
+                    <td>Higher (clean/dirty checks, requests, condition broadcasts)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Execute Head-to-Head Experiment -->
+          <div class="card">
+            <h2>Execute Identical Head-to-Head Experiment (Live C Engine)</h2>
+            <p class="muted">Runs Strategy A and Strategy B sequentially under identical parameters so neither benchmark steals CPU cores from the other.</p>
+            <form id="compare-form" class="compare-form" novalidate>
+              <div class="field">
+                <label for="cmp-n">Philosophers (N)</label>
+                <select id="cmp-n" name="num_philosophers">
+                  <option value="5">5 Philosophers</option>
+                  <option value="10">10 Philosophers</option>
+                  <option value="20" selected>20 Philosophers</option>
+                  <option value="40">40 Philosophers</option>
+                  <option value="80">80 Philosophers</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cmp-duration">Duration per run (ms)</label>
+                <input type="number" id="cmp-duration" name="duration_ms" min="150" max="15000" value="1000" required>
+              </div>
+              <div class="field">
+                <label for="cmp-think-us">Think (µs)</label>
+                <input type="number" id="cmp-think-us" name="think_us" min="0" max="500000" value="200" required>
+              </div>
+              <div class="field">
+                <label for="cmp-eat-us">Eat (µs)</label>
+                <input type="number" id="cmp-eat-us" name="eat_us" min="0" max="500000" value="200" required>
+              </div>
+              <div class="field">
+                <label for="cmp-repeats">Repeats (Averaged)</label>
+                <input type="number" id="cmp-repeats" name="repeats" min="1" max="5" value="2" required>
+              </div>
+              <div class="field">
+                <label for="cmp-starve-ms">Wait Threshold (ms)</label>
+                <input type="number" id="cmp-starve-ms" name="starvation_threshold_ms" min="1" max="10000" value="50" required>
+              </div>
+              <div class="compare-submit-wrap">
+                <button type="submit" id="btn-run-compare" class="btn btn-primary">Run Both Algorithms</button>
+              </div>
+            </form>
+            <p id="cmp-status-msg" class="field-hint" role="status" aria-live="polite"></p>
+
+            <div id="cmp-results-area" hidden>
+              <div tabindex="0" role="region" aria-labelledby="cmp-measured-caption" class="table-wrapper">
+                <table class="data-table">
+                  <caption id="cmp-measured-caption">Measured live C engine comparison results</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Metric</th>
+                      <th scope="col">Resource Hierarchy</th>
+                      <th scope="col">Chandy-Misra</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cmp-measured-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="charts-two-col">
+                <div class="chart-box">
+                  <h3>Strategy A vs. Strategy B Summary</h3>
+                  <canvas id="chart-cmp-summary" aria-label="Comparison metrics chart"></canvas>
+                </div>
+                <div class="chart-box">
+                  <h3>Meal Distribution Across Philosophers</h3>
+                  <canvas id="chart-cmp-dist" aria-label="Per-philosopher meal distribution comparison chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historical Evaluation-1 Reference Data (Strictly Separated) -->
+          <div class="card baseline-card">
+            <div class="card-head">
+              <div>
+                <span class="badge badge-amber">Historical Reference Only</span>
+                <h2>Previous Experimental Results (Evaluation-1 Report)</h2>
+              </div>
+            </div>
+            <p class="muted">
+              Source: Evaluation-1 Report (OS-B8-PRJ-04) — single-core measured mean of three 1.5s runs per configuration
+              (think &le; 200 µs, eat = 200 µs). Kept strictly separate from live simulation outputs.
+            </p>
+            <div tabindex="0" role="region" aria-labelledby="baseline-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="baseline-caption">Evaluation-1 report baseline measurements for N = 5 to 80</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">N</th>
+                    <th scope="col">Hierarchy Meals</th>
+                    <th scope="col">Hierarchy Min / Max</th>
+                    <th scope="col">Hierarchy Jain</th>
+                    <th scope="col">Chandy-Misra Meals</th>
+                    <th scope="col">Chandy-Misra Min / Max</th>
+                    <th scope="col">Chandy-Misra Jain</th>
+                  </tr>
+                </thead>
+                <tbody id="baseline-tbody"></tbody>
+              </table>
+            </div>
+            <ul class="feature-list compact-list">
+              <li>Resource Hierarchy achieved higher raw throughput (~7% higher at N=80, ~20–24% higher at N=10–40).</li>
+              <li>At N=80 under Resource Hierarchy, the most-served philosopher ate ~1.66&times; as often as the least-served (2551 vs. 1536, Jain 0.984).</li>
+              <li>Chandy-Misra maintained a meal spread &le; 2% across all N (Jain 1.000 throughout) with comparable mean waiting times (0.15–0.36 ms).</li>
+              <li>Both implementations completed all runs without observed deadlock.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 4: PERFORMANCE ANALYTICS & VERIFICATION ==================== -->
+        <section id="view-analytics" class="view-panel" aria-labelledby="ana-heading">
+          <div class="card analytics-toolbar-card">
+            <div>
+              <h2 id="ana-heading">Performance Analytics &amp; Starvation Verification</h2>
+              <p class="muted">Quantitative measurements from actual C simulation runs using <code>CLOCK_MONOTONIC</code>.</p>
+            </div>
+            <div class="analytics-actions">
+              <label for="ana-run-select" class="visually-hidden">Select completed simulation run</label>
+              <select id="ana-run-select" aria-label="Select recorded simulation run"></select>
+              <a id="btn-dl-summary" class="btn btn-secondary btn-sm" href="/api/summary/download" download>Download JSON Summary</a>
+              <a id="btn-dl-csv-ana" class="btn btn-ghost btn-sm" href="/api/logs/csv" download>Export CSV</a>
+            </div>
+          </div>
+
+          <div id="ana-empty-state" class="info-banner">
+            <span class="badge badge-violet" aria-hidden="true">INFO</span>
+            <span>No completed simulation runs recorded yet. Run a simulation in <strong>Live Simulation</strong> or <strong>Algorithm Comparison</strong> to inspect analytics and verification results.</span>
+          </div>
+
+          <div id="ana-content" hidden>
+            <!-- Metrics A..H -->
+            <div class="kpi-grid">
+              <article class="kpi-card"><span class="kpi-label">A. Total Meals</span><strong class="kpi-value tabular" id="ana-total-meals">—</strong></article>
+              <article class="kpi-card"><span class="kpi-label">C. Min / Max Meals</span><strong class="kpi-value tabular" id="ana-min-max">—</strong></article>
+              <article class="kpi-card"><span class="kpi-label">D. Mean Wait Time</span><strong class="kpi-value tabular" id="ana-mean-wait">—</strong></article>
+              <article class="kpi-card"><span class="kpi-label">E. Max Wait Time</span><strong class="kpi-value tabular" id="ana-max-wait">—</strong></article>
+              <article class="kpi-card"><span class="kpi-label">F. Jain Fairness Index</span><strong class="kpi-value tabular accent-cyan" id="ana-jain">—</strong></article>
+              <article class="kpi-card"><span class="kpi-label">G. Max / Min Ratio</span><strong class="kpi-value tabular" id="ana-ratio">—</strong></article>
+              <article class="kpi-card"><span class="kpi-label">H. Throughput</span><strong class="kpi-value tabular accent-green" id="ana-throughput">—</strong></article>
+              <article class="kpi-card"><span class="kpi-label">Longest Eat Gap</span><strong class="kpi-value tabular" id="ana-max-gap">—</strong></article>
+            </div>
+
+            <!-- Starvation Verification Report Module -->
+            <section class="card verification-card" aria-labelledby="verify-heading">
+              <div class="card-head">
+                <div>
+                  <h3 id="verify-heading">Evidence-Based Starvation Verification Report</h3>
+                  <p class="muted" id="verify-reason-text"></p>
+                </div>
+                <span class="verdict-pill" id="verify-status-pill">NOT VERIFIED</span>
+              </div>
+
+              <div class="verify-checks-grid" id="verify-checks-grid"></div>
+
+              <div class="academic-distinction-box">
+                <strong>Academic Distinction (Finite Testing vs. Mathematical Proof):</strong>
+                A finite simulation can provide empirical evidence for the tested thread schedule, load, and threshold,
+                but it <em>cannot mathematically prove</em> unconditional starvation freedom for every possible schedule.
+                <ul>
+                  <li><strong>Resource Hierarchy:</strong> Provably deadlock-free, but starvation is <em>not excluded</em> by the algorithm.</li>
+                  <li><strong>Chandy-Misra:</strong> Starvation-free <em>under the protocol's assumptions</em> (finite eating phases, clean-fork precedence, and fair wakeup/yielding).</li>
+                </ul>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="ana-phil-caption" class="table-wrapper">
+                <table class="data-table">
+                  <caption id="ana-phil-caption">Per-philosopher meal count and wait-time audit</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Philosopher</th>
+                      <th scope="col">Meals Completed</th>
+                      <th scope="col">Total Wait (ms)</th>
+                      <th scope="col">Avg Wait (ms)</th>
+                      <th scope="col">Max Wait (ms)</th>
+                      <th scope="col">Longest Interval Without Eating (ms)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ana-phil-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 7 Chart.js Analytics Charts -->
+            <div class="charts-grid">
+              <div class="chart-box">
+                <h3>1. Meals per Philosopher</h3>
+                <canvas id="chart-ana-meals" aria-label="Meals per philosopher chart"></canvas>
+              </div>
+              <div class="chart-box">
+                <h3>2. Average Waiting Time Across Runs (ms)</h3>
+                <canvas id="chart-ana-avg-wait" aria-label="Average waiting time chart"></canvas>
+              </div>
+              <div class="chart-box">
+                <h3>3. Maximum Waiting Time Across Runs (ms)</h3>
+                <canvas id="chart-ana-max-wait" aria-label="Maximum waiting time chart"></canvas>
+              </div>
+              <div class="chart-box">
+                <h3>4. Jain Fairness Index Across Runs</h3>
+                <canvas id="chart-ana-jain" aria-label="Jain fairness index chart"></canvas>
+              </div>
+              <div class="chart-box">
+                <h3>5. Throughput Across Runs (meals/s)</h3>
+                <canvas id="chart-ana-throughput" aria-label="Throughput chart"></canvas>
+              </div>
+              <div class="chart-box">
+                <h3>6. Most-Served vs. Least-Served Ratio</h3>
+                <canvas id="chart-ana-ratio" aria-label="Most served versus least served ratio chart"></canvas>
+              </div>
+              <div class="chart-box chart-box-wide">
+                <h3>7. Strategy A vs. Strategy B Aggregate Comparison</h3>
+                <canvas id="chart-ana-ab" aria-label="Strategy A versus Strategy B comparison chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 5: EVENT LOGS ==================== -->
+        <section id="view-logs" class="view-panel" aria-labelledby="logs-heading">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="logs-heading">Real-Time &amp; Exportable Event Logs</h2>
+                <p class="muted">Timestamped execution events emitted directly by the C backend threads and saved to CSV.</p>
+              </div>
+              <div class="logs-actions">
+                <button type="button" id="btn-logs-refresh" class="btn btn-secondary btn-sm">Refresh</button>
+                <button type="button" id="btn-logs-clear" class="btn btn-ghost btn-sm">Clear View</button>
+                <a id="btn-logs-export-csv" class="btn btn-primary btn-sm" href="/api/logs/csv" download>Export CSV</a>
+              </div>
+            </div>
+
+            <search class="logs-filter-bar">
+              <div class="field">
+                <label for="log-filter-type">Category Filter</label>
+                <select id="log-filter-type">
+                  <option value="all">All Events</option>
+                  <option value="thread">Thread Activity</option>
+                  <option value="acquire">Resource Acquisition</option>
+                  <option value="release">Resource Release / Dirtying</option>
+                  <option value="waiting">Waiting / Hungry</option>
+                  <option value="transfer">Fork Transfers &amp; Requests</option>
+                  <option value="error">Errors</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="log-search-text">Filter by Philosopher / Text</label>
+                <input type="search" id="log-search-text" placeholder="e.g. P2, F3, transferred…" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="logs-count-badge" id="logs-count-badge">0 events shown</div>
+            </search>
+
+            <div tabindex="0" role="region" aria-labelledby="logs-table-caption" class="table-wrapper logs-table-wrap">
+              <table class="data-table mono-table">
+                <caption id="logs-table-caption">Chronological C thread synchronization event log</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Seq</th>
+                    <th scope="col">Wall Time</th>
+                    <th scope="col">Elapsed (ms)</th>
+                    <th scope="col">Thread</th>
+                    <th scope="col">Event</th>
+                    <th scope="col">Fork</th>
+                    <th scope="col">Peer</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="logs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 6: OS CONCEPTS & PROOF ==================== -->
+        <section id="view-concepts" class="view-panel" aria-labelledby="concepts-heading">
+          <div class="card">
+            <h2 id="concepts-heading">Deadlock-Freedom &amp; Progress Proofs</h2>
+            <div class="proof-grid">
+              <!-- Proof A -->
+              <article class="proof-card">
+                <div class="card-head">
+                  <span class="badge badge-cyan">Proof A</span>
+                  <h3>Dijkstra's Resource Hierarchy</h3>
+                </div>
+                <ol class="proof-steps" id="proof-a-steps">
+                  <li class="is-active">Every fork is assigned a unique number <code>0, 1, ..., N-1</code>.</li>
+                  <li>Every philosopher acquires its lower-numbered fork <code>min(i, (i+1)%N)</code> before its higher-numbered fork.</li>
+                  <li>Thus, if a philosopher holds fork <code>a</code> while waiting for fork <code>b</code>, we must have <code>a &lt; b</code>.</li>
+                  <li>A circular wait requires a cycle of threads holding <code>f₀, f₁, ..., fₖ₋₁</code> and waiting on the next, implying <code>f₀ &lt; f₁ &lt; ... &lt; fₖ₋₁ &lt; f₀</code>.</li>
+                  <li>By transitivity of strict inequality, <code>f₀ &lt; f₀</code>, which is mathematically impossible.</li>
+                  <li><strong>Conclusion:</strong> Circular wait cannot occur, so deadlock is prevented. <em>However, semaphore wake order is unbounded, so starvation is NOT excluded.</em></li>
+                </ol>
+                <div class="proof-diagram-wrap">
+                  <svg id="svg-proof-a" viewBox="0 0 360 190" role="img" aria-label="Animated Resource Hierarchy fork numbering proof diagram"></svg>
+                  <div class="proof-controls">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-proof-a-next">Next Proof Step</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-proof-a-reset">Reset</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Proof B -->
+              <article class="proof-card">
+                <div class="card-head">
+                  <span class="badge badge-violet">Proof B</span>
+                  <h3>Chandy-Misra Acyclic Priority DAG</h3>
+                </div>
+                <ol class="proof-steps" id="proof-b-steps">
+                  <li class="is-active">Each fork carries a <code>dirty</code> or <code>clean</code> state and an owner.</li>
+                  <li>Priority edge <code>u → v</code> holds when <code>u</code> holds the shared fork <em>clean</em>, or <code>v</code> holds it <em>dirty</em>.</li>
+                  <li>Initially all forks are <strong>dirty</strong> and held by the lower-ID neighbor, creating a strict DAG (<code>P<sub>N-1</sub></code> is source, <code>P<sub>0</sub></code> is sink).</li>
+                  <li>Transferring and cleaning a dirty fork preserves the edge direction <code>u → v</code> (no cycle created).</li>
+                  <li>After eating, a philosopher marks both forks <strong>dirty</strong>, reversing all incident edges inward so it becomes a <em>sink</em> (out-degree 0) — which cannot create a cycle.</li>
+                  <li>Every finite DAG has a source that collects both forks and eats; yielding dirty forks prevents indefinite overtaking under protocol assumptions.</li>
+                </ol>
+                <div class="proof-diagram-wrap">
+                  <svg id="svg-proof-b" viewBox="0 0 360 190" role="img" aria-label="Animated Chandy-Misra acyclic priority graph proof diagram"></svg>
+                  <div class="proof-controls">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-proof-b-next">Next Proof Step</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-proof-b-reset">Reset</button>
+                  </div>
+                </div>
+                <p class="field-hint">
+                  <strong>Architectural Note:</strong> The original Chandy-Misra (1984) algorithm uses distributed message passing across processes.
+                  This lab implements a <em>shared-memory POSIX adaptation</em> using per-fork mutexes and condition variables to simulate request tokens and fork transfers in a single process.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Understanding the Operating System Behind the Simulation</h2>
+                <p class="muted">19 core OS concepts mapped directly to the C source files in this project.</p>
+              </div>
+              <search>
+                <label for="concept-search" class="visually-hidden">Filter OS concepts</label>
+                <input type="search" id="concept-search" placeholder="Search concepts (e.g. mutex, deadlock)…" autocomplete="off">
+              </search>
+            </div>
+            <div id="concepts-grid" class="concepts-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>OS-B8-PRJ-04 · Aashray Galav (BT-CSE-SPZ-CSF-III-B8) · Guidance: Ms. Gaytri</span>
+        <span>Backend: C11 POSIX Pthreads/Semaphores + Flask Local Bridge</span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
